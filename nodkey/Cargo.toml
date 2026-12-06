@@ -34,7 +34,7 @@ libc = "0.2.180"
 security-framework = { version = "3.7", default-features = false }
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", features = ["Win32_System_Console", "Win32_Foundation", "Win32_Security_Cryptography"] }
+windows-sys = { version = "0.101", features = ["Win32_System_Console", "Win32_Foundation", "Win32_Security_Cryptography"] }
 
 [dev-dependencies]
 nodkey-fake-relay.workspace = true
