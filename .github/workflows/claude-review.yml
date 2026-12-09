@@ -36,7 +36,7 @@ jobs:
       (github.event.action != 'labeled' &&
        !github.event.pull_request.draft &&
        github.event.pull_request.head.repo.full_name == github.repository &&
-       github.event.pull_request.user.type != 'Bot')
+       (github.event.pull_request.user.type != 'Bot' || github.event.pull_request.user.login == 'upkeep-peters[bot]' || github.event.pull_request.user.login == 'dependabot[bot]'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency:
@@ -150,7 +150,7 @@ jobs:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           # Upkeep reviews and merges the bot pull requests of this repository, and the action
           # refuses a workflow that a bot started unless that bot is named here.
-          allowed_bots: 'upkeep-peters'
+          allowed_bots: 'upkeep-peters,dependabot'
           # The Claude app token exchange rejects this event's OIDC token, so
           # Claude comments with the job's own token, as github-actions[bot].
           github_token: ${{ github.token }}
